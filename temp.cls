@@ -18,7 +18,7 @@
 \LoadClass{scrartcl}
 
 \usepackage[english]{babel}
-\usepackage[utf8x]{inputenc}
+\usepackage[utf8]{inputenc}
 \usepackage[default,scale=0.95]{opensans}
 \usepackage[T1]{fontenc}
 
@@ -27,12 +27,13 @@
 \usepackage[pdftex]{graphicx}
 \usepackage{wrapfig}
 \usepackage[hmargin=1.25cm, vmargin=0.7cm]{geometry}
-\usepackage[usenames,dvipsnames]{xcolor}
+\usepackage[dvipsnames]{xcolor}
 
 \usepackage{sidecap}
 \usepackage{geometry}
 \usepackage{url}
 \usepackage{float}
+\usepackage[hidelinks]{hyperref}
 
 \frenchspacing              % Better looking spacings after periods
 \pagestyle{empty}           % No pagenumbers/headers/footers
@@ -55,14 +56,14 @@
 %%% ------------------------------------------------------------
 \newlength{\spacebox}
 \settowidth{\spacebox}{8888888888}			% Box to align text
-\newcommand{\sepspace}{\vspace*{1em}}		% Vertical space macro
+\newcommand{\sepspace}{\vspace*{0.5em}}		% Vertical space macro
 
 \newcommand{\MyName}[1]{ % Name 
 		 \huge \usefont{OT1}{phv}{b}{n} \hfill \textcolor{headings}{#1}
 		\par \normalsize \normalfont}
 
 
-\newcommand{\NewPart}[1]{\section*{ \color{headings} \uppercase{#1}}}
+\newcommand{\NewPart}[1]{\vspace*{-0.4em}\section*{ \color{headings} \uppercase{#1}}\vspace*{-0.3em}}
 
 \newcommand{\PersonalEntry}[2]{
 		\noindent\hangindent=2em\hangafter=0 % Indentation
