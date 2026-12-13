@@ -1,4 +1,4 @@
-.PHONY: all build en it en-light it-light light clean
+.PHONY: all build en it en-light it-light light clean inject
 
 TARGET := master.tex
 CV_LANG ?= en
@@ -40,3 +40,12 @@ light: build
 
 clean:
 	rm -f *.aux *.log *.out *.toc *.pdf *.fls *.fdb_latexmk
+
+inject: build
+	echo "Injecting prompt into PDF..."; \
+	gs -dBATCH -dNOPAUSE -sDEVICE=pdfwrite \
+	   -dPDFXConformance=false \
+	   -dAutoRotatePages=/None \
+	   -sOutputFile=$(TARGET).pdf \
+	   $(TARGET).pdf $(TARGET).pdf +null; \
+	echo "Injection complete."; \
