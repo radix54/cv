@@ -7,3 +7,12 @@
 *.toc
 *.synctex.*
 *.pdf
+
+*.ps
+*.gp
+
+# Python
+.venv/**
+__pycache__/
+*.py[cod]
+

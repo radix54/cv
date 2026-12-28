@@ -6,6 +6,7 @@ PDFLATEX ?= pdflatex
 PDFLATEX_FLAGS := -interaction=nonstopmode -halt-on-error
 GS ?= gs
 LIGHT_DPI ?= 300
+INJECT_INJECTION ?= false
 
 ifeq ($(filter $(CV_LANG),en it),)
 $(error Unsupported CV_LANG '$(CV_LANG)'; choose 'en' or 'it')
@@ -38,14 +39,14 @@ light: build
 		-sOutputFile=master-light.pdf master.pdf
 	mv master-light.pdf master.pdf
 
-clean:
-	rm -f *.aux *.log *.out *.toc *.pdf *.fls *.fdb_latexmk
-
 inject: build
-	echo "Injecting prompt into PDF..."; \
-	gs -dBATCH -dNOPAUSE -sDEVICE=pdfwrite \
-	   -dPDFXConformance=false \
-	   -dAutoRotatePages=/None \
-	   -sOutputFile=$(TARGET).pdf \
-	   $(TARGET).pdf $(TARGET).pdf +null; \
-	echo "Injection complete."; \
+ifeq ($(INJECT_INJECTION),true)
+	@echo "Injecting prompt into PDF ($(CV_LANG))..."
+	python3 inject.py $(TARGET).pdf --output=$(TARGET)-injected.pdf
+	if [ -f "$(TARGET)-injected.pdf" ]; then mv $(TARGET)-injected.pdf $(TARGET).pdf; fi
+else
+	@echo "INJECT_INJECTION is false, skipping injection."
+endif
+
+clean:
+	rm -f *.aux *.log *.out *.toc *.pdf *.fls *.fdb_latexmk *.ps *.gp

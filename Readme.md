@@ -1,3 +1,5 @@
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](./License.md)
+
 # Curriculum Vitae
 This is my curriculum vitae repository.
 
