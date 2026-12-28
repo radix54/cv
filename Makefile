@@ -1,4 +1,4 @@
-.PHONY: all build en it en-light it-light light clean
+.PHONY: all build en it both en-light it-light light clean
 
 TARGET := master.tex
 CV_LANG ?= en
@@ -22,6 +22,13 @@ en:
 
 it:
 	$(MAKE) CV_LANG=it build
+
+# Build both languages side by side: cv_en.pdf and cv_it.pdf
+both:
+	$(MAKE) CV_LANG=en build
+	mv master.pdf cv_en.pdf
+	$(MAKE) CV_LANG=it build
+	mv master.pdf cv_it.pdf
 
 en-light:
 	$(MAKE) CV_LANG=en light

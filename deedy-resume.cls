@@ -1,101 +1,109 @@
-\ProvidesClass{deedy-resume}[2026/12/13 Deedy-Resume Bilingual CV Class]
 \NeedsTeXFormat{LaTeX2e}
+\ProvidesClass{deedy-resume}[2026/12/28 Single-column bilingual CV class]
 
 \providecommand{\cvlang}{en}
 \DeclareOption{en}{\renewcommand{\cvlang}{en}}
 \DeclareOption{it}{\renewcommand{\cvlang}{it}}
-\DeclareOption{print}{\def\@cv@print{}}
-\DeclareOption*{%
-  \PassOptionsToClass{\CurrentOption}{article}
-}
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
 \ProcessOptions\relax
 \LoadClass{article}
 
-% Page geometry (A4 single page)
-\RequirePackage[a4paper, hmargin=1.25cm, vmargin=0.8cm]{geometry}
+\RequirePackage[a4paper, hmargin=1.6cm, top=1.4cm, bottom=1.1cm]{geometry}
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[T1]{fontenc}
 \RequirePackage[english]{babel}
-\RequirePackage[hidelinks]{hyperref}
-\RequirePackage[dvipsnames]{xcolor}
-\RequirePackage{titlesec}
-\RequirePackage[absolute]{textpos}
-\RequirePackage{enumitem}
-\RequirePackage{microtype}
-
-% Fonts: Lato (Light/Regular/Bold/Hairline) & Raleway (Medium/ExtraLight)
 \RequirePackage[lining,tabular]{lato}
 \RequirePackage[lining,medium]{raleway}
+\RequirePackage{xcolor}
+\RequirePackage{titlesec}
+\RequirePackage{enumitem}
+\RequirePackage{microtype}
+\RequirePackage[hidelinks, pdflang=\cvlang]{hyperref}
 
-% Color definitions (Deedy-Resume palette)
-\definecolor{date}{HTML}{666666}
-\definecolor{primary}{HTML}{2B2B2B}
-\definecolor{headings}{HTML}{6A6A6A}
-\definecolor{subheadings}{HTML}{333333}
+% Text extraction: make copied or parsed text plain Unicode. The f-ligatures are
+% disabled because they are extracted as one character (U+FB01), which breaks
+% keyword searches for words such as "configured".
+\input{glyphtounicode}
+\pdfgentounicode=1
+\DisableLigatures[f]{encoding=T1}
 
-\color{primary}
+% Colours
+\definecolor{primary}{HTML}{222222}
+\definecolor{secondary}{HTML}{555555}
+\definecolor{rule}{HTML}{9A9A9A}
+
+% Body: Lato, ragged right, never split a word across lines
 \renewcommand{\familydefault}{\latofamily}
+\newcommand{\cvbodysize}{\fontsize{9.8pt}{13.3pt}\selectfont}
+\newcommand{\cvdisplay}{\fontfamily{Raleway-LF}\selectfont}
 \pagestyle{empty}
-
-% Helper font selectors matching Deedy-Resume OpenFonts weights
-\newcommand{\deedyhairline}{\fontfamily{lato-TLF}\fontseries{ul}\selectfont}
-\newcommand{\deedylight}{\fontfamily{lato-TLF}\fontseries{l}\selectfont}
-\newcommand{\deedybold}{\fontfamily{lato-TLF}\fontseries{b}\selectfont}
-\newcommand{\deedyraleway}{\fontfamily{Raleway-LF}\fontseries{medium}\selectfont}
-\newcommand{\deedyralewaylight}{\fontfamily{Raleway-LF}\fontseries{extralight}\selectfont}
-
-% Top-right Last Updated stamp
-\setlength{\TPHorizModule}{1mm}
-\setlength{\TPVertModule}{1mm}
-\newcommand{\lastupdated}[1]{%
-  \begin{textblock}{70}(128,4.5)%
-    \raggedleft
-    \color{date}\deedyralewaylight\fontsize{8pt}{10pt}\selectfont #1%
-  \end{textblock}%
+\setlength{\parindent}{0pt}
+\AtBeginDocument{%
+  \color{primary}\cvbodysize\raggedright
+  \hyphenpenalty=10000 \exhyphenpenalty=10000
 }
 
-% Header name & contact block
-\newcommand{\namesection}[3]{%
-  \begin{center}%
-    \vspace*{-0.5\baselineskip}%
-    {\fontsize{36pt}{42pt}\deedyhairline #1 \deedylight #2}\\[5pt]
-    {\color{headings}\deedyraleway\fontsize{9.5pt}{12.5pt}\selectfont #3}%
-  \end{center}%
-  \vspace{-8pt}%
-  \noindent\makebox[\linewidth]{\color{headings}\rule{\paperwidth}{0.4pt}}%
-  \vspace{-6pt}%
+% \cvreadfile\macro{file}: store the single line of a file in a macro, so that
+% contact details live only in info/contacts/.
+\newread\cv@file
+\newcommand{\cvreadfile}[2]{%
+  \openin\cv@file=#2\relax
+  \begingroup\endlinechar=-1 \global\read\cv@file to #1\endgroup
+  \closein\cv@file
 }
 
-% Section & subsection formatting
-\titlespacing{\section}{0pt}{5pt}{2pt}
-\titlespacing{\subsection}{0pt}{2.5pt}{1.5pt}
-\newcommand{\sectionsep}{\vspace{7pt}}
+% \cvurl\macro: link to a URL, shown without scheme, "www." and final slash
+\ExplSyntaxOn
+\cs_new_protected:Npn \cvurl #1
+  {
+    \tl_set_eq:NN \l_tmpa_tl #1
+    \regex_replace_once:nnN { \A https?://(www\.)? } { } \l_tmpa_tl
+    \regex_replace_once:nnN { / \Z } { } \l_tmpa_tl
+    \href{#1}{ \tl_use:N \l_tmpa_tl }
+  }
+\ExplSyntaxOff
 
-\titleformat{\section}{%
-  \color{headings}\deedylight\fontsize{14pt}{18pt}\selectfont\raggedright\uppercase%
-}{}{0em}{}
-
-\titleformat{\subsection}{%
-  \color{subheadings}\deedybold\fontsize{10.5pt}{12pt}\selectfont\raggedright\uppercase%
-}{}{0em}{}
-
-\newcommand{\runsubsection}[1]{%
-  {\color{subheadings}\deedybold\fontsize{10.5pt}{12pt}\selectfont\uppercase{#1} }\normalfont%
+% \cvmeta{title}{subject}{keywords}: PDF metadata
+\newcommand{\cvmeta}[3]{%
+  \hypersetup{pdfauthor={Lorenzo Radice}, pdftitle={#1}, pdfsubject={#2},
+    pdfkeywords={#3}}%
 }
 
-\newcommand{\descript}[1]{%
-  {\color{subheadings}\deedyraleway\fontsize{10pt}{12pt}\selectfont #1\\}\normalfont%
+% \cvheader{name}{headline}{contact lines}
+\newcommand{\cvsep}{\enspace\textcolor{rule}{|}\enspace}
+\newcommand{\cvheader}[3]{%
+  \begin{center}
+    {\cvdisplay\bfseries\fontsize{25pt}{28pt}\selectfont #1\par}
+    \vspace{3pt}
+    {\fontsize{11.5pt}{14pt}\selectfont\color{secondary}#2\par}
+    \vspace{4pt}
+    {\fontsize{9.5pt}{12.8pt}\selectfont #3\par}
+  \end{center}
+  \vspace{-7pt}
 }
 
-\newcommand{\location}[1]{%
-  {\color{headings}\deedyraleway\fontsize{9pt}{11pt}\selectfont #1\\}\normalfont%
+% Section headings
+\titleformat{\section}
+  {\cvdisplay\bfseries\fontsize{11.5pt}{14pt}\selectfont}
+  {}{0pt}{}[{\vspace{1.5pt}\color{rule}\titlerule[0.5pt]}]
+\titlespacing*{\section}{0pt}{12.5pt}{5.5pt}
+
+% \cventry{role or degree}{organisation, place}{dates}
+\newcommand{\cventry}[3]{%
+  \par\textbf{#1}\cvsep #2\hfill{\color{secondary}\mbox{#3}}\par
+}
+\newcommand{\cventrysep}{\par\vspace{7pt}}
+
+% \cvrepo[shown text]{url without https://}: repository link, used in place of
+% the dates of \cventry
+\newcommand{\cvrepo}[2][]{%
+  \href{https://#2}{\fontsize{9.2pt}{13.3pt}\selectfont
+    \if\relax\detokenize{#1}\relax #2\else #1\fi}%
 }
 
-% Compact bullet list matching Deedy-Resume tightemize
-\newenvironment{tightemize}{%
-  \vspace{-7pt}%
-  \begin{itemize}[leftmargin=1.1em, itemsep=2pt, topsep=2pt, parsep=0pt, partopsep=0pt]%
-  \fontsize{9.5pt}{11.5pt}\selectfont%
-}{%
-  \end{itemize}%
-}
+% \cvline{label}{content}
+\newcommand{\cvline}[2]{\par\textbf{#1:} #2\par}
+
+\newlist{cvbullets}{itemize}{1}
+\setlist[cvbullets]{label=\textbullet, leftmargin=1.15em, itemsep=1.8pt,
+  topsep=1.5pt, parsep=0pt, partopsep=0pt}
