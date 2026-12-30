@@ -30,7 +30,8 @@
 % Colours
 \definecolor{primary}{HTML}{222222}
 \definecolor{secondary}{HTML}{555555}
-\definecolor{rule}{HTML}{9A9A9A}
+\definecolor{accent}{HTML}{0B6E75} % change this to recolour the whole CV
+\colorlet{rule}{accent!45}
 
 % Body: Lato, ragged right, never split a word across lines
 \renewcommand{\familydefault}{\latofamily}
@@ -70,10 +71,10 @@
 }
 
 % \cvheader{name}{headline}{contact lines}
-\newcommand{\cvsep}{\enspace\textcolor{rule}{|}\enspace}
+\newcommand{\cvsep}{\enspace\textcolor{accent}{|}\enspace}
 \newcommand{\cvheader}[3]{%
   \begin{center}
-    {\cvdisplay\bfseries\fontsize{25pt}{28pt}\selectfont #1\par}
+    {\cvdisplay\bfseries\fontsize{25pt}{28pt}\selectfont\color{accent}#1\par}
     \vspace{3pt}
     {\fontsize{11.5pt}{14pt}\selectfont\color{secondary}#2\par}
     \vspace{4pt}
@@ -84,7 +85,7 @@
 
 % Section headings
 \titleformat{\section}
-  {\cvdisplay\bfseries\fontsize{11.5pt}{14pt}\selectfont}
+  {\cvdisplay\bfseries\fontsize{11.5pt}{14pt}\selectfont\color{accent}}
   {}{0pt}{}[{\vspace{1.5pt}\color{rule}\titlerule[0.5pt]}]
 \titlespacing*{\section}{0pt}{12.5pt}{5.5pt}
 
@@ -105,5 +106,5 @@
 \newcommand{\cvline}[2]{\par\textbf{#1:} #2\par}
 
 \newlist{cvbullets}{itemize}{1}
-\setlist[cvbullets]{label=\textbullet, leftmargin=1.15em, itemsep=1.8pt,
+\setlist[cvbullets]{label=\textcolor{accent}{\textbullet}, leftmargin=1.15em, itemsep=1.8pt,
   topsep=1.5pt, parsep=0pt, partopsep=0pt}
