@@ -1,5 +1,5 @@
 \NeedsTeXFormat{LaTeX2e}
-\ProvidesClass{deedy-resume}[2026/12/28 Single-column bilingual CV class]
+\ProvidesClass{deedy-resume}[2026/01/01 Single-column bilingual CV class]
 
 \providecommand{\cvlang}{en}
 \DeclareOption{en}{\renewcommand{\cvlang}{en}}
@@ -8,7 +8,7 @@
 \ProcessOptions\relax
 \LoadClass{article}
 
-\RequirePackage[a4paper, hmargin=1.6cm, top=1.4cm, bottom=1.1cm]{geometry}
+\RequirePackage[a4paper, hmargin=1.8cm, top=1.4cm, bottom=1.1cm]{geometry}
 \RequirePackage[utf8]{inputenc}
 \RequirePackage[T1]{fontenc}
 \RequirePackage[english]{babel}
