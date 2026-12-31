@@ -1,23 +1,11 @@
-\begin{minipage}{.2\linewidth}
-   \includegraphics[height=1\textwidth]{images/photo.jpeg}
-\end{minipage} 
-\begin{minipage}{0.7\linewidth}
-   \MyName{Lorenzo Radice}
-   \sepspace
-   \noindent
-
-   \hfill \input{info/contacts/age.tex} \input{data/\cvlang/contacts/age.tex}
-   
-   \hfill \input{data/\cvlang/contacts/place.tex}
-   
-   \hfill \software{images/social/at} \input{info/contacts/mail.tex}
-
-   %\hfill \software{images/social/website} \input{info/contacts/website.tex}
-   
-   \hfill \software{images/social/github} \input{info/contacts/github.tex}
-   
-   \hfill \software{images/social/linkedin} \input{info/contacts/linkedin.tex}
-   
-   \hfill \software{images/social/telephone} \input{info/contacts/phone.tex} 
- 
-\end{minipage}
+\cvreadfile\cvmail{info/contacts/mail.tex}
+\cvreadfile\cvphone{info/contacts/phone.tex}
+\cvreadfile\cvwebsite{info/contacts/website.tex}
+\cvreadfile\cvlinkedin{info/contacts/linkedin.tex}
+\cvreadfile\cvgithub{info/contacts/github.tex}
+\cvreadfile\cvplace{data/\cvlang/contacts/place.tex}
+\input{data/\cvlang/contacts.tex}
+\cvheader{Lorenzo Radice}{\cvheadline}{%
+  \cvplace\cvsep\href{mailto:\cvmail}{\cvmail}\cvsep\cvphone\\
+  \cvurl\cvwebsite\cvsep\cvurl\cvlinkedin\cvsep\cvurl\cvgithub
+}
